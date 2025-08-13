@@ -1,0 +1,21 @@
+mysql:
+  host: "192.168.2.201"
+  port: 13306
+  user: "dldp_dev"
+  password: "xxxxxxxxxxx"
+  database: "dldp_pwy_v2"
+
+dictionary_tables:
+  - b_area
+  - b_datacopy
+  - b_designlibrary
+  - b_designlibraryversion
+  - b_designstructureconfig
+  - b_modumessage
+  - b_modumaterial
+  - b_modufeature
+  - b_modudrawing
+  - b_agreement_stock
+  - b_agreement_stock_header
+  - b_agreement_stock_prices
+  - b_material_standard
