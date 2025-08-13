@@ -1,5 +1,6 @@
 import pymysql
 import yaml
+import gzip
 from datetime import datetime
 
 def load_config(path="config.yaml"):
@@ -11,8 +12,8 @@ def export_create_table(cursor, db_name):
     cursor.execute(f"SHOW TABLES FROM `{db_name}`;")
     tables = [row[0] for row in cursor.fetchall()]
 
-    out_file = f"{db_name}_struct.sql"
-    with open(out_file, "w", encoding="utf-8") as f:
+    out_file = f"{db_name}_struct.sql.gz"
+    with gzip.open(out_file, "wt", encoding="utf-8") as f:
 
         f.write(f"USE `{db_name}`;\n\n")
 
@@ -27,8 +28,8 @@ def export_create_table(cursor, db_name):
 def export_table_data(cursor,db_name, tables):
     """导出指定表的数据"""
 
-    out_file = f"{db_name}_data.sql"
-    with open(out_file, "w", encoding="utf-8") as f:
+    out_file = f"{db_name}_data.sql.gz"
+    with gzip.open(out_file, "wt", encoding="utf-8") as f:
 
         for table in tables:
 
@@ -68,7 +69,7 @@ def main():
     cursor = conn.cursor()
 
     # 导出表结构
-    # export_create_table(cursor, cfg["mysql"]["database"])
+    export_create_table(cursor, cfg["mysql"]["database"])
 
     # 导出字典表数据
     export_table_data(cursor, cfg["mysql"]["database"],cfg["dictionary_tables"])
